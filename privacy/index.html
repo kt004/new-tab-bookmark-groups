@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Tab Bookmark Groups Privacy Policy</title>
+<meta name="description" content="A Chrome extension that shows your own bookmarks, organized into groups, on every new tab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* New Tab Bookmark Groups の紹介とプライバシーポリシー（英・日・西）。配置: 白磁のような明るい地に、髪の毛ほどの細い線と細身の文字。左の細い柱に章番号、右に内容。色は青磁をひとつ、薄紅を要所にだけ。面で塗らず、線と余白で区切る。 */
+:root {
+  --bg: #f6f7f7; --surface: #fbfcfc; --ink: #2a313c; --ink-2: #586170; --ink-3: #6c7480;
+  --line: #d9dee2; --line-2: #b9c1c8; --sei: #3f7a76; --beni: #a8606d;
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  --latin: "Cormorant Garamond", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #11151b; --surface: #161b23; --ink: #dde2e8; --ink-2: #a9b1bc; --ink-3: #8a94a0;
+  --line: #272e38; --line-2: #3d4652; --sei: #8cc9c1; --beni: #e3a7b2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-weight: 400; font-size: 1rem; line-height: 2; letter-spacing: .04em; -webkit-font-smoothing: antialiased; }
+.page { max-width: 74rem; margin: 0 auto; padding: 0 2.5rem 6rem; }
+p { margin: 0; }
+
+/* 上端 */
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.6rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+.mark { font-family: var(--latin); font-style: italic; font-size: 1.0625rem; letter-spacing: .08em; color: var(--ink-2); }
+.mark b { font-weight: 400; font-style: normal; font-family: var(--body); font-size: .6875rem; letter-spacing: .3em; margin-left: 1.2rem; color: var(--ink-3); }
+.toggle { font: inherit; font-size: .6875rem; letter-spacing: .24em; color: var(--ink-2); background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: .15rem 1rem .15rem .85rem; cursor: pointer; display: inline-flex; align-items: center; gap: .6rem; }
+.toggle::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; border: 1px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.toggle:hover { color: var(--sei); border-color: var(--sei); }
+.toggle:focus-visible { outline: 1px solid var(--sei); outline-offset: 3px; }
+
+/* 題 */
+.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem; align-items: center; padding: 5rem 0 4.5rem; }
+.eyebrow { font-size: .6875rem; letter-spacing: .42em; color: var(--sei); display: flex; align-items: center; gap: 1rem; }
+.eyebrow::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.6; letter-spacing: .12em; margin: 1.8rem 0 2rem; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--sei); }
+h1 span { display: inline-block; }
+.lead { font-weight: 300; font-size: 1.0625rem; color: var(--ink-2); max-width: 31rem; line-height: 2.2; }
+.spec { list-style: none; padding: 0; margin: 2.6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 0; font-size: .75rem; letter-spacing: .14em; color: var(--ink-3); }
+.spec li { padding: 0 1.4rem; border-left: 1px solid var(--line-2); }
+.spec li:first-child { padding-left: 0; border-left: 0; }
+.spec span { color: var(--ink); margin-left: .7rem; font-family: var(--latin); font-size: 1.0625rem; letter-spacing: .04em; }
+
+/* 絵と図（線だけで描く） */
+figure { margin: 0; }
+svg { display: block; width: 100%; height: auto; }
+.pen { fill: none; stroke: var(--ink); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.pen.faint { stroke: var(--line-2); }
+.pen.sei { stroke: var(--sei); }
+.pen.beni { stroke: var(--beni); }
+.pen.dash { stroke-dasharray: 1.5 4; }
+.dot-sei { fill: var(--sei); } .dot-beni { fill: var(--beni); } .dot-ink { fill: var(--ink-3); } .dot-bg { fill: var(--bg); }
+svg text { font-family: var(--body); font-size: 11px; letter-spacing: .1em; fill: var(--ink-2); }
+svg text.lat { font-family: var(--latin); font-size: 14px; letter-spacing: .04em; fill: var(--ink-3); }
+svg text.t-sei { fill: var(--sei); } svg text.t-beni { fill: var(--beni); } svg text.t-ink { fill: var(--ink); }
+figcaption { margin-top: 1rem; font-size: .75rem; letter-spacing: .1em; color: var(--ink-3); display: flex; gap: 1rem; align-items: baseline; }
+figcaption i { font-family: var(--latin); font-size: .9375rem; color: var(--ink-2); white-space: nowrap; }
+
+/* 章: 左の細い柱に番号、右に内容 */
+section { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 3rem; padding: 4.5rem 0; border-top: 1px solid var(--line); position: relative; }
+section::before { content: ""; position: absolute; top: -3px; left: 0; width: 5px; height: 5px; background: var(--bg); border: 1px solid var(--line-2); transform: rotate(45deg); }
+.no { font-family: var(--latin); font-weight: 300; font-style: italic; font-size: 3rem; line-height: 1; color: var(--line-2); letter-spacing: 0; }
+.no small { display: block; font-family: var(--body); font-style: normal; font-weight: 400; font-size: .625rem; letter-spacing: .34em; color: var(--ink-3); margin-top: 1rem; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: .22em; line-height: 1.6; margin: .35rem 0 1.6rem; }
+.text { max-width: 34rem; font-weight: 300; color: var(--ink-2); }
+
+/* 結論 */
+.ketsu { font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 2; letter-spacing: .12em; margin-bottom: 1.4rem; text-wrap: balance; }
+.ketsu span { text-decoration: underline; text-decoration-color: var(--sei); text-decoration-thickness: 1px; text-underline-offset: .45em; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.num { padding: 1.8rem 2rem 1.9rem; border-left: 1px solid var(--line); }
+.num:first-child { padding-left: 0; border-left: 0; }
+.num .k { font-size: .6875rem; letter-spacing: .32em; color: var(--ink-3); }
+.num .v { font-family: var(--latin); font-weight: 300; font-size: 3.4rem; line-height: 1.35; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
+.num .v small { font-family: var(--display); font-size: .875rem; margin-left: .5rem; color: var(--ink-2); letter-spacing: .1em; }
+.num .d { font-weight: 300; font-size: .8125rem; color: var(--ink-2); line-height: 1.8; }
+
+/* 表 */
+.tw { overflow-x: auto; margin-top: 2.6rem; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.7; }
+th { font-weight: 400; font-size: .6875rem; letter-spacing: .28em; color: var(--ink-3); text-align: left; padding: 0 1.2rem .9rem 0; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+td { padding: 1.2rem 1.2rem 1.2rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td:first-child { font-family: var(--display); letter-spacing: .1em; }
+.r { text-align: right; }
+td.r { font-family: var(--latin); font-size: 1.1875rem; letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums; }
+td.r small { font-family: var(--body); font-size: .75rem; color: var(--ink-2); margin-left: .35rem; letter-spacing: .08em; }
+td.s { font-weight: 300; font-size: .8125rem; color: var(--ink-2); letter-spacing: .1em; }
+.lv { display: inline-flex; gap: .28rem; margin-right: .8rem; vertical-align: 1px; }
+.lv i { width: .4rem; height: .4rem; border-radius: 50%; border: 1px solid var(--sei); }
+.lv i.f { background: var(--sei); }
+tr.pick td { border-bottom-color: var(--sei); }
+tr.pick td:first-child { color: var(--sei); }
+.osu { font-family: var(--body); font-size: .625rem; color: var(--beni); border: 1px solid var(--beni); border-radius: 999px; padding: .1rem .75rem .1rem .9rem; margin-left: 1rem; letter-spacing: .3em; vertical-align: 2px; }
+.note { font-weight: 300; font-size: .75rem; color: var(--ink-3); margin-top: 1.2rem; line-height: 1.9; }
+
+/* 図の枠 */
+.zu { margin-top: 2.8rem; max-width: 52rem; }
+
+/* 手順 */
+.jun { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; }
+.jun li { position: relative; padding-top: 2.2rem; border-top: 1px solid var(--line-2); }
+.jun li::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--bg); border: 1px solid var(--sei); }
+.jun li:last-child::before { background: var(--sei); }
+.jun .n { font-family: var(--latin); font-style: italic; font-weight: 300; font-size: 1.75rem; line-height: 1; color: var(--sei); }
+.jun .t { font-family: var(--display); font-size: 1.0625rem; letter-spacing: .1em; line-height: 1.8; margin: .9rem 0 .5rem; }
+.jun .s { font-weight: 300; font-size: .8125rem; color: var(--ink-2); line-height: 1.95; }
+pre { font-family: var(--mono); font-size: .6875rem; letter-spacing: 0; line-height: 1.8; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: .6rem .8rem; margin: .9rem 0 0; overflow-x: auto; }
+
+/* 注意 */
+.chui { border: 1px solid var(--beni); outline: 1px solid var(--line); outline-offset: 5px; padding: 2.2rem 2.6rem 2.4rem; max-width: 46rem; margin: .6rem 5px 0; }
+.chui .han { font-size: .625rem; letter-spacing: .42em; color: var(--beni); display: flex; align-items: center; gap: .9rem; }
+.chui .han::after { content: ""; width: 2rem; height: 1px; background: currentColor; }
+.chui .big { font-family: var(--display); font-size: 1.375rem; letter-spacing: .14em; line-height: 1.9; margin: .7rem 0 .6rem; }
+.chui p { font-weight: 300; font-size: .875rem; color: var(--ink-2); }
+.hoka { list-style: none; padding: 0; margin: 2.8rem 0 0; max-width: 46rem; }
+.hoka li { padding: .85rem 0 .85rem 1.8rem; position: relative; font-size: .9375rem; font-weight: 300; border-bottom: 1px solid var(--line); }
+.hoka li::before { content: ""; position: absolute; left: .2rem; top: 1.65rem; width: .35rem; height: .35rem; border: 1px solid var(--sei); transform: rotate(45deg); }
+
+footer { border-top: 1px solid var(--line); padding-top: 1.6rem; font-size: .6875rem; color: var(--ink-3); letter-spacing: .16em; line-height: 2; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 2rem; }
+footer i { font-family: var(--latin); font-size: .9375rem; letter-spacing: .06em; }
+
+@media (max-width: 60em) {
+  .hero { grid-template-columns: 1fr; padding: 3.5rem 0; }
+  .jun { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.6rem 2rem; }
+}
+@media (max-width: 44em) {
+  .page { padding: 0 1.25rem 4rem; }
+  section { grid-template-columns: 1fr; padding: 3.2rem 0; }
+  .no { font-size: 2.2rem; display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+  .no small { margin: 0; }
+  .nums { grid-template-columns: 1fr; }
+  .num { padding: 1.4rem 0; border-left: 0; border-top: 1px solid var(--line); }
+  .num:first-child { border-top: 0; }
+  .jun { grid-template-columns: 1fr; }
+  .chui { padding: 1.6rem 1.4rem; }
+  .mark b { display: none; }
+}
+@media print { .toggle { display: none; } }
+
+/* ポリシー本文 */
+.top { align-items: center; }
+.lang { display: flex; gap: 1.4rem; margin-left: auto; margin-right: 1.4rem; font-size: .75rem; letter-spacing: .14em; }
+.lang a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); padding-bottom: .1rem; }
+.lang a:hover, .lang a:focus-visible { color: var(--sei); border-color: var(--sei); outline: none; }
+.ja-lead { margin-top: 1rem; font-size: .9375rem; }
+.ketsu { margin-bottom: .8rem; }
+.pol { margin: 2.4rem 0 0; max-width: 46rem; }
+.pol dt { font-family: var(--display); font-size: 1.0625rem; letter-spacing: .08em; color: var(--ink); padding-top: 1.3rem; border-top: 1px solid var(--line); margin-top: 1.3rem; }
+.pol dt:first-child { margin-top: 0; }
+.pol dd { margin: .5rem 0 0; font-weight: 300; color: var(--ink-2); line-height: 2; }
+.pol b { font-weight: 500; color: var(--ink); }
+code { font-family: var(--mono); font-size: .85em; letter-spacing: 0; color: var(--sei); }
+a.mark { text-decoration: none; }
+footer a { color: inherit; }
+section[id] { scroll-margin-top: 1rem; }
+@media (max-width: 44em) { .lang { gap: .9rem; margin-right: .6rem; } .top { flex-wrap: wrap; } }
+
+/* 紹介ページ用 */
+.shot { border: 1px solid var(--line-2); border-radius: 4px; box-shadow: 0 1.2rem 3rem -1.6rem rgba(20, 30, 50, .35); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.feat { list-style: none; padding: 0; margin: 2.4rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; max-width: 60rem; }
+.feat li { padding: 1.1rem 0 1.1rem 1.8rem; position: relative; font-weight: 300; color: var(--ink-2); border-bottom: 1px solid var(--line); line-height: 1.9; }
+.feat li::before { content: ""; position: absolute; left: .2rem; top: 1.95rem; width: .35rem; height: .35rem; border: 1px solid var(--sei); transform: rotate(45deg); }
+.feat b { display: block; font-family: var(--display); font-weight: 400; color: var(--ink); letter-spacing: .08em; }
+.links { margin-top: 2.4rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: .875rem; letter-spacing: .12em; }
+.links a { color: var(--sei); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .1rem; }
+.links a:hover, .links a:focus-visible { color: var(--beni); outline: none; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.6rem; }
+@media (max-width: 60em) { .gallery { grid-template-columns: 1fr; } }
+@media (max-width: 44em) { .feat { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="mark" href="../">New Tab Bookmark Groups<b>PRIVACY POLICY</b></a>
+    <nav class="lang" aria-label="Language"><a href="#en">English</a><a href="#ja">日本語</a><a href="#es">Español</a></nav>
+    <button class="toggle" id="themeBtn" type="button">Dark</button>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Privacy Policy ／ プライバシーポリシー</div>
+      <h1><span>Your bookmarks stay</span> <span><em>in your browser.</em></span></h1>
+      <p class="lead">New Tab Bookmark Groups does not collect, send, sell or share any personal data. Your bookmarks and settings are saved only on your own device.</p>
+      <p class="lead ja-lead">この拡張機能は、個人のデータを集めることも、送ることもありません。ブックマークと設定は、あなたの端末の中にだけ保存します。</p>
+      <ul class="spec">
+        <li>Effective<span>2026-11-29</span></li>
+        <li>Applies to<span>v1.0 and later</span></li>
+        <li>Data sent<span>none</span></li>
+      </ul>
+    </div>
+    <figure>
+      <svg viewBox="0 0 460 300" role="img" aria-label="Bookmarks are saved inside the browser and nothing is sent to any server / ブックマークはブラウザの中に保存され、外へは送られない">
+        <rect class="pen" x="20" y="30" width="300" height="190" rx="8"/>
+        <path class="pen" d="M20 56 H320"/>
+        <circle class="pen faint" cx="36" cy="43" r="4"/><circle class="pen faint" cx="50" cy="43" r="4"/><circle class="pen faint" cx="64" cy="43" r="4"/>
+        <rect class="pen faint" x="84" y="37" width="120" height="12" rx="6"/>
+        <text x="92" y="46.5" style="font-size:8px">New Tab</text>
+        <rect class="pen" x="36" y="70" width="80" height="128" rx="5"/><path class="pen sei" d="M36 86 H116"/>
+        <rect class="pen" x="130" y="70" width="80" height="96" rx="5"/><path class="pen sei" d="M130 86 H210"/>
+        <rect class="pen" x="224" y="70" width="80" height="116" rx="5"/><path class="pen sei" d="M224 86 H304"/>
+        <g class="pen faint"><path d="M46 100 H100 M46 116 H92 M46 132 H104 M46 148 H88 M46 164 H98 M46 180 H90"/>
+        <path d="M140 100 H194 M140 116 H186 M140 132 H198 M140 148 H180"/>
+        <path d="M234 100 H288 M234 116 H280 M234 132 H292 M234 148 H274 M234 164 H286"/></g>
+        <path class="pen sei" d="M278 64 v-14 h10 v14 l-5 -4 z"/>
+        <path class="pen sei dash" d="M170 220 V246"/>
+        <ellipse class="pen sei" cx="170" cy="252" rx="46" ry="8"/>
+        <path class="pen sei" d="M124 252 V276 a46 8 0 0 0 92 0 V252"/>
+        <text class="t-sei" x="170" y="296" text-anchor="middle">chrome.storage.local</text>
+        <path class="pen beni" d="M372 116 a18 18 0 0 1 6 -35 a26 26 0 0 1 50 -4 a20 20 0 0 1 8 39 z"/>
+        <path class="pen beni dash" d="M320 150 C 340 150, 355 140, 380 122"/>
+        <path class="pen beni" d="M336 126 l16 16 M352 126 l-16 16"/>
+        <text class="t-beni" x="404" y="146" text-anchor="middle">no server</text>
+        <text class="t-beni" x="404" y="162" text-anchor="middle">送信なし</text>
+      </svg>
+      <figcaption><i>Fig. 1</i><span>Your bookmarks are kept in chrome.storage.local. Nothing leaves your browser.</span></figcaption>
+    </figure>
+  </header>
+
+  <section id="en">
+    <div class="no">EN<small>ENGLISH</small></div>
+    <div>
+      <h2>Privacy Policy</h2>
+      <p class="ketsu"><span>We collect no data.</span></p>
+      <p class="text">This policy explains how the Chrome extension “New Tab Bookmark Groups” (the “Extension”) handles information. It applies to all versions from 1.0 onward.</p>
+      <dl class="pol">
+        <dt>1. What the Extension does</dt>
+        <dd>It replaces Chrome's new tab page with a page that shows bookmarks you organize into groups. You can add a page with the right-click menu or the toolbar button, import folders from your Chrome bookmarks, and export or import your bookmarks as a JSON file.</dd>
+        <dt>2. Information stored on your device</dt>
+        <dd>The Extension saves the groups, names and URLs of the bookmarks you add, using Chrome's local storage (<code>chrome.storage.local</code>). Your choice of light/dark mode and color scheme is saved in the page's local storage. This information stays on your device, is never sent to us or anyone else, and is deleted when you remove the Extension. Export files are created only when you click the export button, and are saved where you choose.</dd>
+        <dt>3. Information we do not collect</dt>
+        <dd>The Extension does not collect or transmit your browsing history, the content of web pages, your Google account information, or any other personal or sensitive data. It makes no network requests of its own, uses no analytics or tracking, loads no remote code, and includes no third-party services.</dd>
+        <dt>4. Permissions</dt>
+        <dd><b>storage</b>: to save your bookmarks and settings on your device. <b>bookmarks</b>: to read your Chrome bookmark folders, only when you open “Import from Chrome bookmarks”; the folders you choose are copied, and your Chrome bookmarks are never changed. <b>activeTab</b> and <b>contextMenus</b>: when you click the toolbar button or the right-click menu item, to read the URL and title of that page or link so it can be added. <b>favicon</b>: to show site icons from Chrome's own icon cache. <b>New tab page</b>: to show your bookmarks when you open a new tab.</dd>
+        <dt>5. Sharing and sale</dt>
+        <dd>Because we collect no user data, we do not sell, transfer or share user data with anyone. The use of information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</dd>
+        <dt>6. Chrome Web Store statistics</dt>
+        <dd>Google provides developers with aggregated, anonymous statistics about the Extension, such as the number of installs by country. This information is collected by Google, not by the Extension, under Google's own privacy policy, and does not identify you.</dd>
+        <dt>7. Changes to this policy</dt>
+        <dd>If this policy changes, the new version will be posted on this page with a new effective date.</dd>
+        <dt>8. Contact</dt>
+        <dd>For questions, please use the “Support” section of the Extension's page on the Chrome Web Store.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="ja" lang="ja">
+    <div class="no">JA<small>日本語</small></div>
+    <div>
+      <h2>プライバシーポリシー</h2>
+      <p class="ketsu"><span>データは集めません。</span></p>
+      <p class="text">このページでは、Chrome 拡張機能「New Tab Bookmark Groups」（日本語名「新しいタブのブックマーク」。以下「本拡張機能」）が情報をどう扱うかを説明します。バージョン 1.0 以降のすべてに当てはまります。</p>
+      <dl class="pol">
+        <dt>1. 本拡張機能がすること</dt>
+        <dd>Chrome の新しいタブを、あなたがグループ分けしたブックマークを表示するページに置き換えます。右クリックメニューやツールバーのボタンでのページの追加、Chrome のブックマークのフォルダからの読み込み、JSON ファイルでの書き出し・読み込みができます。</dd>
+        <dt>2. 端末の中に保存する情報</dt>
+        <dd>追加したブックマークのグループ・名前・URL を、Chrome のローカル保存領域（<code>chrome.storage.local</code>）に保存します。ライト／ダークと配色の選択は、ページのローカル保存領域に保存します。これらはあなたの端末の中にだけ残り、開発者を含め誰にも送られません。本拡張機能を削除すると消えます。書き出しのファイルは、書き出しボタンを押したときにだけ作られ、あなたが選んだ場所に保存されます。</dd>
+        <dt>3. 集めない情報</dt>
+        <dd>閲覧履歴、Web ページの内容、Google アカウントの情報、そのほかの個人情報や機密情報を、集めることも送ることもありません。本拡張機能から通信は行わず、アクセス解析や追跡、外部から読み込むコード、第三者のサービスも使いません。</dd>
+        <dt>4. 権限</dt>
+        <dd><b>storage</b>: ブックマークと設定を端末に保存するために使います。<b>bookmarks</b>: 「Chrome のブックマークから読み込む」を開いたときだけ、Chrome のブックマークのフォルダを読み取ります。選んだフォルダを写すだけで、Chrome のブックマークは変えません。<b>activeTab</b>・<b>contextMenus</b>: ツールバーのボタンや右クリックメニューを押したときに、そのページやリンクの URL と題名を読み取って追加するために使います。<b>favicon</b>: Chrome が持っているサイトのアイコンを表示するために使います。<b>新しいタブ</b>: 新しいタブを開いたときにブックマークを表示するために使います。</dd>
+        <dt>5. 提供・販売</dt>
+        <dd>ユーザーのデータを集めないため、販売・譲渡・第三者への提供は行いません。情報の扱いは、Chrome ウェブストアのユーザーデータに関するポリシー（「限定的な使用」の要件を含む）に従います。</dd>
+        <dt>6. Chrome ウェブストアの統計</dt>
+        <dd>Google は開発者に、国別のインストール数など、個人を特定できない集計済みの統計を提供します。これは本拡張機能ではなく Google が、Google のプライバシーポリシーに基づいて集めているものです。</dd>
+        <dt>7. このポリシーの変更</dt>
+        <dd>内容を変えるときは、このページに新しい版を、新しい施行日とともに掲載します。</dd>
+        <dt>8. お問い合わせ</dt>
+        <dd>Chrome ウェブストアの本拡張機能のページにある「サポート」からご連絡ください。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="es" lang="es">
+    <div class="no">ES<small>ESPAÑOL</small></div>
+    <div>
+      <h2>Política de privacidad</h2>
+      <p class="ketsu"><span>No recopilamos datos.</span></p>
+      <p class="text">Esta política explica cómo la extensión de Chrome “New Tab Bookmark Groups” (la “Extensión”) trata la información. Se aplica a todas las versiones desde la 1.0.</p>
+      <dl class="pol">
+        <dt>1. Qué hace la Extensión</dt>
+        <dd>Sustituye la página de nueva pestaña de Chrome por una página que muestra los marcadores que organizas en grupos. Puedes añadir páginas con el menú contextual o el botón de la barra, importar carpetas de tus marcadores de Chrome y exportar o importar tus marcadores como archivo JSON.</dd>
+        <dt>2. Información guardada en tu dispositivo</dt>
+        <dd>La Extensión guarda los grupos, nombres y URL de los marcadores que añades en el almacenamiento local de Chrome (<code>chrome.storage.local</code>). Tu elección de modo claro/oscuro y de colores se guarda en el almacenamiento local de la página. Esta información permanece en tu dispositivo, nunca se envía a nadie y se elimina al desinstalar la Extensión. Los archivos de exportación solo se crean cuando pulsas el botón de exportar y se guardan donde tú elijas.</dd>
+        <dt>3. Información que no recopilamos</dt>
+        <dd>La Extensión no recopila ni transmite tu historial de navegación, el contenido de las páginas, los datos de tu cuenta de Google ni ningún otro dato personal o sensible. No realiza solicitudes de red propias, no usa analíticas ni seguimiento, no carga código remoto y no incluye servicios de terceros.</dd>
+        <dt>4. Permisos</dt>
+        <dd><b>storage</b>: para guardar tus marcadores y ajustes en tu dispositivo. <b>bookmarks</b>: para leer las carpetas de tus marcadores de Chrome, solo cuando abres «Importar desde los marcadores de Chrome»; las carpetas elegidas se copian y tus marcadores de Chrome nunca se modifican. <b>activeTab</b> y <b>contextMenus</b>: al pulsar el botón de la barra o la opción del menú contextual, para leer la URL y el título de esa página o enlace y añadirlo. <b>favicon</b>: para mostrar los iconos de los sitios desde la caché de iconos de Chrome. <b>Nueva pestaña</b>: para mostrar tus marcadores al abrir una pestaña nueva.</dd>
+        <dt>5. Venta y cesión</dt>
+        <dd>Como no recopilamos datos de usuarios, no los vendemos, transferimos ni compartimos. El uso de la información cumple la Política de datos de usuario de Chrome Web Store, incluidos los requisitos de uso limitado.</dd>
+        <dt>6. Estadísticas de Chrome Web Store</dt>
+        <dd>Google ofrece a los desarrolladores estadísticas anónimas y agregadas, como el número de instalaciones por país. Google las recopila según su propia política de privacidad; la Extensión no las recopila y no te identifican.</dd>
+        <dt>7. Cambios en esta política</dt>
+        <dd>Si esta política cambia, la nueva versión se publicará en esta página con una nueva fecha de vigencia.</dd>
+        <dt>8. Contacto</dt>
+        <dd>Para preguntas, usa la sección «Asistencia» de la página de la Extensión en Chrome Web Store.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer><span><a href="../"><i>New Tab Bookmark Groups</i></a> · Privacy Policy</span><span>Effective 2026-11-29 ／ 2026年11月29日 施行</span></footer>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  const apply = t => { root.dataset.theme = t; btn.textContent = t === 'dark' ? 'Light' : 'Dark'; btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light colors' : 'Switch to dark colors'); };
+  let saved = null;
+  try { saved = localStorage.getItem('ntbg-theme'); } catch (e) {}
+  apply(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  btn.addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; apply(t); try { localStorage.setItem('ntbg-theme', t); } catch (e) {} });
+})();
+</script>
+</body>
+</html>
